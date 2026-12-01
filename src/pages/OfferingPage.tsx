@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Breadcrumb from "../components/Breadcrumb";
 import ImagePlaceholder from "../components/ImagePlaceholder";
+import useDynamicRate from "../hooks/useDynamicRate";
 
 const MONO = "'SF Mono', 'Cascadia Code', Consolas, ui-monospace, monospace";
 const HEADING = "'Sora', -apple-system, BlinkMacSystemFont, sans-serif";
@@ -21,8 +22,12 @@ const tagColors: Record<string, string> = {
 };
 
 // ── Citizen Verification Modal (Regulated narrative only) ──────────────────
-function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
+type VerificationMode = "ration" | "booking" | "ticket";
+
+function CitizenVerificationModal({ onClose, mode = "ration" }: { onClose: () => void; mode?: VerificationMode }) {
   const [step, setStep] = useState<"verifying" | "confirmed">("verifying");
+  const booking = mode === "booking";
+  const ticket = mode === "ticket";
 
   return (
     <div
@@ -47,7 +52,11 @@ function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
             className="text-[10px] tracking-widest uppercase mb-3"
             style={{ color: "#c04a2a" }}
           >
-            EU ESPR CITIZEN VERIFICATION
+            {booking
+              ? "CITIZEN VERIFICATION // TABLE BOOKING"
+              : ticket
+                ? "CITIZEN VERIFICATION // TICKET PURCHASE"
+                : "EU ESPR CITIZEN VERIFICATION"}
           </div>
           <div
             className="h-px w-full"
@@ -83,7 +92,7 @@ function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
                 className="px-6 py-2.5 text-xs font-semibold tracking-widest uppercase transition-opacity hover:opacity-80"
                 style={{ backgroundColor: "#c04a2a", color: "#0F172A", borderRadius: "2px" }}
               >
-                CONFIRM ALLOCATION →
+                {booking ? "CONFIRM TABLE BOOKING →" : ticket ? "CONFIRM TICKET PURCHASE →" : "CONFIRM ALLOCATION →"}
               </button>
             </div>
           </>
@@ -91,14 +100,31 @@ function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
           <>
             <div className="flex flex-col gap-3">
               <div className="text-xs" style={{ color: "rgba(255,255,255,0.40)" }}>
-                STEP 2 OF 2 — ALLOCATION CONFIRMED
+                {booking
+                  ? "STEP 2 OF 2 — TABLE BOOKING CONFIRMED"
+                  : ticket
+                    ? "STEP 2 OF 2 — TICKET PURCHASED"
+                    : "STEP 2 OF 2 — ALLOCATION CONFIRMED"}
               </div>
               <div className="flex flex-col gap-2 p-4 rounded-sm" style={{ backgroundColor: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.20)" }}>
-                {[
-                  ["Ration Claimed", "250g Synth-Arabica"],
-                  ["Updated Monthly Quota", "0g / 250g Remaining"],
-                  ["Pick-up Code", "GS1-EU-99201"],
-                ].map(([key, val]) => (
+                {(booking
+                  ? [
+                      ["Reservation", "Table booking confirmed"],
+                      ["Citizen Status", "Verified"],
+                      ["Booking Code", "VB-FI-2050"],
+                    ]
+                  : ticket
+                    ? [
+                        ["Admission", "Adult ticket"],
+                        ["Citizen Status", "Verified"],
+                        ["Ticket Code", "KM-FI-2050"],
+                      ]
+                  : [
+                      ["Ration Claimed", "250g Synth-Arabica"],
+                      ["Updated Monthly Quota", "0g / 250g Remaining"],
+                      ["Pick-up Code", "GS1-EU-99201"],
+                    ]
+                ).map(([key, val]) => (
                   <div key={key} className="flex items-center justify-between">
                     <span className="text-xs" style={{ color: "rgba(255,255,255,0.40)" }}>{key}:</span>
                     <span className="text-xs font-semibold" style={{ color: "#e8e6e1" }}>{val}</span>
@@ -106,7 +132,11 @@ function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
                 ))}
               </div>
               <div className="text-xs" style={{ color: "rgba(255,255,255,0.30)" }}>
-                Present pick-up code at registered government depository terminal. Valid 72h.
+                {booking
+                  ? "Present booking code on arrival. Reservation held for 15 minutes."
+                  : ticket
+                    ? "Present ticket code at the museum entrance."
+                  : "Present pick-up code at registered government depository terminal. Valid 72h."}
               </div>
             </div>
             <div className="h-px" style={{ backgroundColor: "rgba(255,255,255,0.10)" }} />
@@ -120,6 +150,76 @@ function CitizenVerificationModal({ onClose }: { onClose: () => void }) {
               </button>
             </div>
           </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function UndergroundInviteModal({ onClose }: { onClose: () => void }) {
+  const [code, setCode] = useState("");
+  const [sent, setSent] = useState(false);
+
+  function submitInvite(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (code.trim()) setSent(true);
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center"
+      style={{ backgroundColor: "rgba(0,0,0,0.80)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <div
+        className="w-full max-w-md mx-4 p-7"
+        style={{ backgroundColor: "#1e2530", border: "1px solid rgba(192,74,42,0.55)", borderRadius: "4px", fontFamily: MONO }}
+      >
+        {sent ? (
+          <div className="flex flex-col gap-6">
+            <div>
+              <p className="text-[10px] tracking-[0.25em] uppercase text-[#c04a2a]">Access accepted</p>
+              <h2 className="mt-3 text-2xl font-semibold text-[#e8e6e1]" style={{ fontFamily: HEADING }}>
+                Invite sent
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#e8e6e1]/55">
+                Event coordinates will be communicated through the email associated with your code
+              </p>
+            </div>
+            <button
+              onClick={onClose}
+              className="w-full py-3 text-xs font-semibold tracking-widest uppercase bg-[#c04a2a] text-[#1e2530] hover:opacity-90 transition-opacity"
+            >
+              Close
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submitInvite}>
+            <p className="text-[10px] tracking-[0.25em] uppercase text-[#c04a2a]">Restricted guest list</p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#e8e6e1]" style={{ fontFamily: HEADING }}>
+              Enter access code
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#e8e6e1]/55">
+              Enter the code shared by your contact to request an invitation.
+            </p>
+            <label className="block mt-6">
+              <span className="block text-[10px] tracking-widest uppercase text-[#e8e6e1]/35 mb-2">Access code</span>
+              <input
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                autoFocus
+                className="w-full px-4 py-3 bg-black/20 border border-[#3a4450] text-sm text-[#e8e6e1] outline-none focus:border-[#c04a2a]"
+                placeholder="ENTER CODE"
+              />
+            </label>
+            <button
+              type="submit"
+              className="mt-5 w-full py-3 text-xs font-semibold tracking-widest uppercase bg-[#c04a2a] text-[#1e2530] hover:opacity-90 transition-opacity disabled:opacity-35"
+              disabled={!code.trim()}
+            >
+              Request invite
+            </button>
+          </form>
         )}
       </div>
     </div>
@@ -168,14 +268,9 @@ function DeliveryToggle() {
 const CYAN = "rgba(56,189,248,0.25)";
 const CYAN_T = "#38BDF8";
 
-function PricePill({ price }: { price?: string }) {
-  const prices = ["€18.20", "€18.31", "€18.40", "€18.37", "€18.40"];
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % prices.length), 1400);
-    return () => clearInterval(t);
-  }, []);
-  const display = price ?? prices[idx];
+function PricePill() {
+  const rate = useDynamicRate();
+
   return (
     <span
       className="inline-flex items-center gap-2 px-3 py-1 text-xs shrink-0"
@@ -188,17 +283,17 @@ function PricePill({ price }: { price?: string }) {
         letterSpacing: "0.10em",
       }}
     >
-      <span className="opacity-50">MARKET RATE:</span>
-      <span style={{ color: "#e8e6e1" }}>{display}</span>
+      <span className="opacity-50">DYNAMIC RATE:</span>
+      <span className="tabular-nums" style={{ color: "#e8e6e1" }}>€{rate.toFixed(2)}</span>
     </span>
   );
 }
 
-function TechnoHUDBar({ offeringPrice }: { offeringPrice?: string }) {
+function TechnoHUDBar({ hideFulfilment = false }: { hideFulfilment?: boolean }) {
   const hudLines = [
     "UNIT STATUS: AVAILABLE — BATCH SYNTH-902",
     "GENOMIC MATCH: 98.4% DNA FIT",
-    "FULFILMENT NODE: ESPOO-HUB-04 ONLINE",
+    ...(hideFulfilment ? [] : ["FULFILMENT NODE: ESPOO-HUB-04 ONLINE"]),
     "CARBON DELTA: -1.1kg CO2e / UNIT",
     "YIELD INDEX: +14.2% — CERTIFIED CLEAR",
   ];
@@ -226,7 +321,7 @@ function TechnoHUDBar({ offeringPrice }: { offeringPrice?: string }) {
         {hudText}
         <BlinkCursor />
       </span>
-      <PricePill price={offeringPrice} />
+      <PricePill />
     </div>
   );
 }
@@ -256,6 +351,43 @@ function TechnoDeliveryToggle({ selected, onChange }: { selected: "drone" | "hyp
             {opt === "drone" ? "AUTONOMOUS DRONE DROP" : "HYPERLOOP VAULT PICK-UP"}
           </button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function ProductOptionSelector({ options }: { options: string[] }) {
+  const [selected, setSelected] = useState(options[0]);
+
+  return (
+    <div className="mb-6">
+      <div
+        className="text-[10px] tracking-[0.2em] uppercase mb-3"
+        style={{ color: "rgba(56,189,248,0.65)", fontFamily: MONO }}
+      >
+        Select nutrient product
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => {
+          const active = selected === option;
+          return (
+            <button
+              key={option}
+              type="button"
+              onClick={() => setSelected(option)}
+              className="px-3 py-2 text-[10px] tracking-widest uppercase transition-colors"
+              style={{
+                color: active ? "#0F172A" : CYAN_T,
+                backgroundColor: active ? CYAN_T : "rgba(56,189,248,0.05)",
+                border: `1px solid ${active ? CYAN_T : CYAN}`,
+                borderRadius: "2px",
+                fontFamily: MONO,
+              }}
+            >
+              {option}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -303,7 +435,7 @@ function BlinkCursor() {
 }
 
 // ── Techno DPP accordion ───────────────────────────────────────────────────
-function TechnoDPPAccordion() {
+function TechnoDPPAccordion({ electronicsOnly = false }: { electronicsOnly?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const streamText = useTypewriter(["> 3 BIO-REFILLS LOGGED", "> CONTAINER EFFICIENCY: 99.8%", "> CIRCULAR CYCLE ACTIVE"], 40, 1400);
 
@@ -339,7 +471,7 @@ function TechnoDPPAccordion() {
         DIGITAL PRODUCT PASSPORT POWERED BY BLOBCHAIN
       </div>
 
-      {staticTabs.map((tab, i) => (
+      {!electronicsOnly && staticTabs.map((tab, i) => (
         <div key={i} style={{ borderBottom: `1px solid ${CYAN}` }}>
           <button
             onClick={() => setOpen(open === i ? null : i)}
@@ -448,11 +580,28 @@ export default function OfferingPage() {
   const [technoDelivery, setTechnoDelivery] = useState<"drone" | "hyperloop">("drone");
   const [cartCount, setCartCount] = useState(0);
   const [cartFlash, setCartFlash] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   if (!narrative || !category || !offering) return <Navigate to="/" replace />;
 
   const isRegulated = narrativeId === "regulated";
   const isTechno = narrativeId === "techno";
+  const isCrafted = narrativeId === "crafted";
+  const isBioZip = offering.id === "dr-device";
+  const isSleepTracker = offering.id === "coffee-machine-sleep-tracker";
+  const isZeroGravity = offering.id === "zero-gravity-coffee";
+  const isVeryBerry = offering.id === "very-berry";
+  const isKahviMuseo = offering.id === "kahvi-museo";
+  const isBeanUnderground = offering.id === "ive-bean-underground";
+  const isParadigmShift = offering.id === "paradigm-shift-infusions-bar";
+  const isHologramFarmer = offering.id === "hologram-farmer";
+  const isInternood = offering.id === "internood-community";
+  const isComingOfAge = offering.id === "rite-of-passage";
+  const isInformationalListing = isRegulated && offering.id === "post-consumer-nutrients";
+  const hideTechnoLogistics = isBioZip || isParadigmShift || isHologramFarmer || isInternood;
+  const hideOfferingMeta = isComingOfAge || isBeanUnderground || hideTechnoLogistics;
+  const hideCraftedAvailability = isCrafted && (categoryId === "services" || categoryId === "community");
+  const verificationMode: VerificationMode = isVeryBerry ? "booking" : isKahviMuseo ? "ticket" : "ration";
   const otherOfferings = category.offerings.filter((o) => o.id !== offeringId).slice(0, 3);
 
   const bg = isTechno ? "#0F172A" : "#1e2530";
@@ -474,12 +623,13 @@ export default function OfferingPage() {
         transition: "opacity 0.35s ease, transform 0.35s ease",
       }}
     >
-      {verifyOpen && <CitizenVerificationModal onClose={() => setVerifyOpen(false)} />}
+      {verifyOpen && <CitizenVerificationModal onClose={() => setVerifyOpen(false)} mode={verificationMode} />}
+      {inviteOpen && <UndergroundInviteModal onClose={() => setInviteOpen(false)} />}
 
       {/* Sticky header band — Nav + HUD for techno, just Nav otherwise */}
       <div className="sticky top-0 z-40">
         <Nav narrativeId={narrativeId} />
-        {isTechno && <TechnoHUDBar offeringPrice={offering.price} />}
+        {isTechno && <TechnoHUDBar hideFulfilment={hideTechnoLogistics} />}
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -492,11 +642,19 @@ export default function OfferingPage() {
           ]}
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-6 mb-16">
           {/* Image */}
           <div>
             <div className="relative rounded-sm overflow-hidden">
-              <ImagePlaceholder aspect="square" label="Primary image" className="w-full" />
+              {offering.image ? (
+                <img
+                  src={offering.image}
+                  alt={offering.name}
+                  className={`aspect-square w-full object-cover ${isCrafted ? "scale-[1.01]" : ""}`}
+                />
+              ) : (
+                <ImagePlaceholder aspect="square" label="Primary image" className="w-full" />
+              )}
               {offering.tag && (
                 <span
                   className="absolute top-4 left-4 text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-sm"
@@ -534,39 +692,65 @@ export default function OfferingPage() {
               ingredients={offering.ingredients}
             />
 
-            <div
-              className="py-6 flex items-end justify-between"
-              style={{ borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}
-            >
-              <div>
-                <div className="text-xs text-[#e8e6e1]/30 mb-1" style={{ fontFamily: isRegulated ? MONO : undefined }}>
-                  {isRegulated ? "PRICE PER 250G // VAT INCLUDED" : "Price"}
-                </div>
-                <div className="text-2xl font-semibold" style={{ color: narrative.accent, fontFamily: isRegulated ? MONO : undefined }}>
-                  {offering.price}
-                </div>
-                <div className="text-[10px] text-[#e8e6e1]/30 mt-0.5" style={{ fontFamily: isRegulated ? MONO : undefined }}>
-                  {isRegulated ? "Monthly ration ceiling applies · EU Reg. 2047/ESPR-09" : "Including VAT at applicable rate"}
+            {offering.productOptions && <ProductOptionSelector options={offering.productOptions} />}
+
+            {!isVeryBerry && !isInformationalListing && (
+              <div
+                className="py-6 flex items-end justify-between"
+                style={{ borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}
+              >
+                <div>
+                  <div className="text-xs text-[#e8e6e1]/30 mb-1" style={{ fontFamily: isRegulated ? MONO : undefined }}>
+                    {isRegulated ? offering.priceLabel ?? `PRICE PER ${offering.priceUnit ?? "250G"} // VAT INCLUDED` : offering.priceLabel ?? "Price"}
+                  </div>
+                  <div className="text-2xl font-semibold" style={{ color: narrative.accent, fontFamily: isRegulated ? MONO : undefined }}>
+                    {offering.price}
+                  </div>
+                  {!isBeanUnderground && (
+                    <div className="text-[10px] text-[#e8e6e1]/30 mt-0.5" style={{ fontFamily: isRegulated ? MONO : undefined }}>
+                      {offering.priceNote ?? (isRegulated ? "Monthly ration ceiling applies · EU Reg. 2047/ESPR-09" : "Including VAT at applicable rate")}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Delivery toggle — regulated */}
-            {isRegulated && <DeliveryToggle />}
+            {isRegulated && !isVeryBerry && !isKahviMuseo && !isBeanUnderground && !isInformationalListing && <DeliveryToggle />}
 
             {/* Delivery toggle — techno */}
-            {isTechno && (
+            {isTechno && !hideTechnoLogistics && (
               <TechnoDeliveryToggle selected={technoDelivery} onChange={setTechnoDelivery} />
             )}
 
             {/* CTA */}
-            {isRegulated ? (
+            {isBeanUnderground ? (
+              <button
+                onClick={() => setInviteOpen(true)}
+                className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
+                style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
+              >
+                [ SIGN UP TO GUEST LIST ]
+              </button>
+            ) : isInformationalListing ? (
               <button
                 onClick={() => setVerifyOpen(true)}
                 className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
                 style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
               >
-                [ VERIFY CITIZEN ID &amp; CLAIM RATION ]
+                [ REQUEST A TOUR ]
+              </button>
+            ) : (isRegulated ? (
+              <button
+                onClick={() => setVerifyOpen(true)}
+                className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
+                style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
+              >
+                {isVeryBerry
+                  ? "[ VERIFY CITIZEN ID TO BOOK A TABLE ]"
+                  : isKahviMuseo
+                    ? "[ VERIFY CITIZEN ID & BUY TICKET ]"
+                    : "[ VERIFY CITIZEN ID & CLAIM RATION ]"}
               </button>
             ) : isTechno ? (
               <button
@@ -582,7 +766,25 @@ export default function OfferingPage() {
                   transition: "background-color 300ms ease",
                 }}
               >
-                {cartFlash ? `✓ ADDED TO CART (${cartCount})` : `[ ADD TO CART — ${offering.price} ]`}
+                {isBioZip
+                  ? cartFlash
+                    ? "✓ BIOZIP PURCHASED"
+                    : "[ PURCHASE UNIQUE BIOZIP ]"
+                  : isParadigmShift
+                    ? cartFlash
+                      ? "✓ SEAT BOOKED"
+                      : "[ BOOK A SEAT ]"
+                    : isHologramFarmer
+                      ? cartFlash
+                        ? "✓ TABLE BOOKED"
+                        : "[ BOOK A TABLE ]"
+                      : isInternood
+                        ? cartFlash
+                          ? "✓ APPLICATION SENT"
+                          : "[ APPLY NOW ]"
+                  : cartFlash
+                    ? `✓ ADDED TO CART (${cartCount})`
+                    : `[ ADD TO CART — ${offering.price} ]`}
               </button>
             ) : (
               <button
@@ -591,30 +793,98 @@ export default function OfferingPage() {
               >
                 {offering.ctaLabel}
               </button>
+            ))}
+
+            {offering.purchaseNote && (
+              <p className="mt-4 text-sm leading-relaxed text-[#e8e6e1]/55" style={{ fontFamily: MONO }}>
+                {offering.purchaseNote}
+              </p>
             )}
 
-            <div
-              className="mt-6 pt-6 space-y-3"
-              style={{ borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}
-            >
-              <div className="flex items-center gap-3 text-xs text-[#e8e6e1]/40">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0">
-                  <path d="M8 1l1.8 3.6L14 5.2l-3 2.9.7 4.1L8 10.3l-3.7 1.9.7-4.1-3-2.9 4.2-.6L8 1z" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-                <span style={{ fontFamily: isRegulated || isTechno ? MONO : undefined }}>
-                  {isRegulated ? "ESPR CERTIFIED BY FINNISH ENVIRONMENTAL DATA LAB" : isTechno ? "BLOBCHAIN DPP AVAILABLE · GENOMIC BATCH CERTIFIED" : "Verified by Kahvi 2050 quality assurance"}
-                </span>
+            {offering.creatorCredit && offering.creatorCreditPlacement === "details" && (
+              <div
+                className="mt-6 pt-4"
+                style={{
+                  borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}`,
+                  fontFamily: MONO,
+                }}
+              >
+                <p className="text-sm font-semibold" style={{ color: narrative.accent }}>
+                  {offering.creatorCredit[0]}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#e8e6e1]/55">
+                  {offering.creatorCredit[1]}
+                </p>
               </div>
-              <div className="flex items-center gap-3 text-xs text-[#e8e6e1]/40">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0">
-                  <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-                <span style={{ fontFamily: isRegulated || isTechno ? MONO : undefined }}>
-                  {isRegulated ? "CITIZEN ID REQUIRED · BIOMETRIC VERIFICATION" : isTechno ? `FULFILMENT: ${technoDelivery === "drone" ? "AUTONOMOUS DRONE DROP · ETA 4 MINS" : "HYPERLOOP VAULT · ESPOO HUB · INSTANT"}` : "Available for immediate booking or dispatch"}
-                </span>
+            )}
+
+            {!hideOfferingMeta && (
+              <div
+                className="mt-6 pt-6 space-y-3"
+                style={{ borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}
+              >
+                {!isCrafted && (
+                  <div className="flex items-center gap-3 text-xs text-[#e8e6e1]/40">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                      <path d="M8 1l1.8 3.6L14 5.2l-3 2.9.7 4.1L8 10.3l-3.7 1.9.7-4.1-3-2.9 4.2-.6L8 1z" stroke="currentColor" strokeWidth="1.2" />
+                    </svg>
+                    <span style={{ fontFamily: isRegulated || isTechno ? MONO : undefined }}>
+                      {isRegulated
+                        ? "ESPR CERTIFIED BY FINNISH ENVIRONMENTAL DATA LAB"
+                        : isTechno
+                          ? isSleepTracker
+                            ? "BLOBCHAIN DPP AVAILABLE"
+                            : "BLOBCHAIN DPP AVAILABLE · GENOMIC BATCH CERTIFIED"
+                          : null}
+                    </span>
+                  </div>
+                )}
+                {!isInformationalListing && !isBeanUnderground && !hideCraftedAvailability && !offering.hideAvailability && (
+                  <div className="flex items-center gap-3 text-xs text-[#e8e6e1]/40">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                      <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                    </svg>
+                    <span style={{ fontFamily: isRegulated || isTechno ? MONO : undefined }}>
+                      {isRegulated ? "CITIZEN ID REQUIRED · BIOMETRIC VERIFICATION" : isTechno ? `FULFILMENT: ${technoDelivery === "drone" ? "AUTONOMOUS DRONE DROP · ETA 12–36 MINS" : "HYPERLOOP VAULT · ESPOO HUB · INSTANT"}` : "Available for immediate booking or dispatch"}
+                    </span>
+                  </div>
+                )}
               </div>
-            </div>
+            )}
+
+            {offering.creatorCredit && offering.creatorCreditPlacement === "details-end" && (
+              <div
+                className="mt-6 pt-4"
+                style={{
+                  borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}`,
+                  fontFamily: MONO,
+                }}
+              >
+                <p className="text-sm font-semibold" style={{ color: narrative.accent }}>
+                  {offering.creatorCredit[0]}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#e8e6e1]/55">
+                  {offering.creatorCredit[1]}
+                </p>
+              </div>
+            )}
           </div>
+          {offering.creatorCredit && !["details", "details-end", "after-dpp"].includes(offering.creatorCreditPlacement ?? "") && (
+            <div
+              className="lg:col-span-2 pt-4"
+              style={{
+                borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}`,
+                fontFamily: MONO,
+              }}
+            >
+              <p className="text-sm font-semibold" style={{ color: narrative.accent }}>
+                {offering.creatorCredit[0]}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#e8e6e1]/55">
+                {offering.creatorCredit[1]}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Description section removed — all narratives now show inline above */}
@@ -654,9 +924,22 @@ export default function OfferingPage() {
         )}
 
         {/* Techno DPP accordion */}
-        {isTechno && (
+        {isTechno && !hideTechnoLogistics && (
           <div className="mb-16">
-            <TechnoDPPAccordion />
+            <TechnoDPPAccordion electronicsOnly={isSleepTracker || isZeroGravity} />
+            {offering.creatorCredit && offering.creatorCreditPlacement === "after-dpp" && (
+              <div
+                className="mt-6 pt-4"
+                style={{ borderTop: `1px solid ${CYAN}`, fontFamily: MONO }}
+              >
+                <p className="text-sm font-semibold" style={{ color: narrative.accent }}>
+                  {offering.creatorCredit[0]}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#e8e6e1]/55">
+                  {offering.creatorCredit[1]}
+                </p>
+              </div>
+            )}
           </div>
         )}
 
@@ -670,15 +953,23 @@ export default function OfferingPage() {
               >
                 More in {category.name}
               </h2>
-              <Link to={`/${narrativeId}/${categoryId}`} className="text-xs hover:opacity-70 transition-opacity" style={{ color: narrative.accent }}>
+              <Link to={`/${narrativeId}/all`} className="text-xs hover:opacity-70 transition-opacity" style={{ color: narrative.accent }}>
                 View all →
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {otherOfferings.map((o) => (
-                <Link key={o.id} to={`/${narrativeId}/${categoryId}/${o.id}`} className="group block">
-                  <div className="rounded-sm overflow-hidden mb-3" style={{ border: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}>
-                    <ImagePlaceholder aspect="wide" label="Offering image" />
+                <Link key={o.id} to={`/${narrativeId}/${categoryId}/${o.id}`} className="group block transition-transform duration-200 hover:-translate-y-1">
+                  <div className="rounded-sm overflow-hidden mb-3 transition-all duration-200 group-hover:brightness-110" style={{ border: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}>
+                    {o.image ? (
+                      <img
+                        src={o.image}
+                        alt={o.name}
+                        className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+                      />
+                    ) : (
+                      <ImagePlaceholder aspect="wide" label="Offering image" className="transition-transform duration-300 group-hover:scale-[1.025]" />
+                    )}
                   </div>
                   <h3 className="text-xs font-semibold text-[#e8e6e1] mb-1 group-hover:opacity-80 transition-opacity">
                     {o.name}

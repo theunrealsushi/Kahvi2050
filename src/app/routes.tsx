@@ -3,6 +3,9 @@ import LandingPage from "../pages/LandingPage";
 import NarrativeHome from "../pages/NarrativeHome";
 import CategoryPage from "../pages/CategoryPage";
 import OfferingPage from "../pages/OfferingPage";
+import AboutPage from "../pages/AboutPage";
+import DataRightsPage from "../pages/DataRightsPage";
+import AllOfferingsPage from "../pages/AllOfferingsPage";
 
 export const router = createBrowserRouter([
   {
@@ -10,8 +13,20 @@ export const router = createBrowserRouter([
     Component: LandingPage,
   },
   {
+    path: "/about",
+    Component: AboutPage,
+  },
+  {
+    path: "/data-rights",
+    Component: DataRightsPage,
+  },
+  {
     path: "/:narrativeId",
     Component: NarrativeHome,
+  },
+  {
+    path: "/:narrativeId/all",
+    Component: AllOfferingsPage,
   },
   {
     path: "/:narrativeId/:categoryId",
@@ -21,6 +36,4 @@ export const router = createBrowserRouter([
     path: "/:narrativeId/:categoryId/:offeringId",
     Component: OfferingPage,
   },
-],
-{ basename: import.meta.env.BASE_URL }
-);
+]);

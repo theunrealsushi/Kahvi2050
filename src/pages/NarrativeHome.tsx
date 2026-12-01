@@ -1,11 +1,10 @@
-/* This is a placeholder message from atulya */
-
 import { useState, useEffect } from "react";
 import { Link, useParams, Navigate } from "react-router";
 import { narrativeMap } from "../data/content";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import ImagePlaceholder from "../components/ImagePlaceholder";
+import useDynamicRate from "../hooks/useDynamicRate";
 
 // ── Typewriter ───────────────────────────────────────────────────────────────
 function useTypewriter(lines: string[], speed = 45, pause = 1800) {
@@ -56,12 +55,8 @@ const CYAN = "rgba(56,189,248,0.25)";
 const CYAN_T = "#38BDF8";
 
 function PricePill() {
-  const prices = ["€18.20", "€18.31", "€18.40", "€18.37", "€18.40"];
-  const [idx, setIdx] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % prices.length), 1400);
-    return () => clearInterval(t);
-  }, []);
+  const rate = useDynamicRate();
+
   return (
     <span
       className="inline-flex items-center gap-2 px-3 py-1 text-xs shrink-0"
@@ -75,7 +70,7 @@ function PricePill() {
       }}
     >
       <span className="opacity-50">DYNAMIC RATE:</span>
-      <span style={{ color: "#e8e6e1" }}>{prices[idx]}</span>
+      <span className="tabular-nums" style={{ color: "#e8e6e1" }}>€{rate.toFixed(2)}</span>
     </span>
   );
 }
@@ -173,7 +168,7 @@ export default function NarrativeHome() {
               <button
                 key={cat.id}
                 onClick={() => setActiveTab(i)}
-                className="px-6 py-4 text-[14px] font-semibold uppercase tracking-widest transition-colors relative"
+                className="group/tab px-6 py-4 text-[14px] font-semibold uppercase tracking-widest relative cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-white/40"
                 style={{
                   fontFamily: MONO,
                   color: isActive ? (isTechno ? CYAN_T : narrative.accent) : "rgba(232,230,225,0.35)",
@@ -181,11 +176,13 @@ export default function NarrativeHome() {
                   letterSpacing: "0.14em",
                 }}
               >
-                {isTechno ? cat.name.toUpperCase() : cat.name}
+                <span className="relative z-10 inline-block transition-all duration-200 group-hover/tab:scale-110 group-hover/tab:text-[#e8e6e1]">
+                  {isTechno ? cat.name.toUpperCase() : cat.name}
+                </span>
                 {/* Active underline */}
                 {isActive && (
                   <span
-                    className="absolute bottom-0 left-0 right-0 h-px"
+                    className="absolute z-10 bottom-0 left-0 right-0 h-px"
                     style={{ backgroundColor: isTechno ? CYAN_T : narrative.accent }}
                   />
                 )}
@@ -201,13 +198,21 @@ export default function NarrativeHome() {
               <Link
                 key={offering.id}
                 to={`/${narrativeId}/${activeCat.id}/${offering.id}`}
-                className="group block"
+                className="group block transition-transform duration-200 hover:-translate-y-1"
               >
                 <div
-                  className="relative rounded-sm overflow-hidden mb-3"
+                  className="relative rounded-sm overflow-hidden mb-3 transition-all duration-200 group-hover:brightness-110"
                   style={{ border: `1px solid ${borderColor}` }}
                 >
-                  <ImagePlaceholder aspect="wide" label="Offering image" />
+                  {offering.image ? (
+                    <img
+                      src={offering.image}
+                      alt={offering.name}
+                      className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+                    />
+                  ) : (
+                    <ImagePlaceholder aspect="wide" label="Offering image" className="transition-transform duration-300 group-hover:scale-[1.025]" />
+                  )}
                   {offering.tag && (
                     <span
                       className="absolute top-2.5 left-2.5 text-[14px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-sm"

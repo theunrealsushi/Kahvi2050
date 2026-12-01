@@ -19,7 +19,6 @@ interface OfferingCardProps {
   accent: string;
 }
 
-
 export default function OfferingCard({ offering, href, accent }: OfferingCardProps) {
   return (
     <Link
@@ -27,8 +26,16 @@ export default function OfferingCard({ offering, href, accent }: OfferingCardPro
       className="group block rounded-sm overflow-hidden border border-[#3a4450] hover:border-opacity-60 transition-all duration-200 hover:translate-y-[-2px]"
       style={{ backgroundColor: "#1e2530" }}
     >
-      <div className="relative">
-        <ImagePlaceholder aspect="wide" label="Product image" />
+      <div className="relative overflow-hidden transition-all duration-200 group-hover:brightness-110">
+        {offering.image ? (
+          <img
+            src={offering.image}
+            alt={offering.name}
+            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+          />
+        ) : (
+          <ImagePlaceholder aspect="wide" label="Product image" className="transition-transform duration-300 group-hover:scale-[1.025]" />
+        )}
         {offering.tag && (
           <span
             className="absolute top-2.5 left-2.5 text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-sm"
@@ -51,12 +58,14 @@ export default function OfferingCard({ offering, href, accent }: OfferingCardPro
         <p className="text-xs text-[#e8e6e1]/50 leading-relaxed mb-3 line-clamp-2">
           {offering.shortDescription}
         </p>
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold" style={{ color: accent }}>
-            {offering.price}
-          </span>
-          <span className="text-[10px] text-[#e8e6e1]/30">incl. VAT</span>
-        </div>
+        {offering.price && (
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-semibold" style={{ color: accent }}>
+              {offering.price}
+            </span>
+            <span className="text-[10px] text-[#e8e6e1]/30">incl. VAT</span>
+          </div>
+        )}
       </div>
     </Link>
   );

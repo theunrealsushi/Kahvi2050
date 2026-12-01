@@ -19,23 +19,37 @@ export default function Footer({ accent = "#5f7a6e" }: FooterProps) {
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#e8e6e1]/30 mb-3">Platform</div>
             <ul className="space-y-2 text-xs text-[#e8e6e1]/50">
-              <li><span className="cursor-default">Kahvi 2050 Homepage</span></li>
+              <li>
+                <Link to="/" className="hover:text-[#e8e6e1] transition-colors">
+                  Kahvi 2050 Homepage
+                </Link>
+              </li>
               
             </ul>
           </div>
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#e8e6e1]/30 mb-3">Legal</div>
             <ul className="space-y-2 text-xs text-[#e8e6e1]/50">
-              <li><span className="cursor-default">Privacy Policy</span></li>
-              <li><span className="cursor-default">Data Rights</span></li>
+              <li>
+                <Link to="/data-rights" className="hover:text-[#e8e6e1] transition-colors">
+                  Data Rights
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
             <div className="text-xs font-semibold tracking-widest uppercase text-[#e8e6e1]/30 mb-3">Design</div>
             <ul className="space-y-2 text-xs text-[#e8e6e1]/50">
-              <li><span className="cursor-default">About the Kahvi 2050 Project</span></li>
-              <li><span className="cursor-default">About Sushmita Charlu</span></li>
-              <li><span className="cursor-default">Contact</span></li>
+              <li>
+                <a
+                  href="https://www.thedesignsrc.com/portfolio-collections/projects-index/post-carbon-coffee-futures"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#e8e6e1] transition-colors"
+                >
+                  About the Kahvi 2050 Project
+                </a>
+              </li>
             
             </ul>
           </div>

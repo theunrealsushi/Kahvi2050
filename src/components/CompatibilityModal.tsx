@@ -1,6 +1,6 @@
 const HEADING = "'Sora', -apple-system, BlinkMacSystemFont, sans-serif";
-const BODY = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-const MONO = "'SF Mono', 'Cascadia Code', Consolas, ui-monospace, monospace";
+const BODY = "'Roboto Mono', monospace";
+const MONO = "'Roboto Mono', monospace";
 
 interface CompatibilityModalProps {
   onClose: () => void;
