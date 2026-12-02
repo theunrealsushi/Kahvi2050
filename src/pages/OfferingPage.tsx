@@ -265,8 +265,8 @@ function DeliveryToggle() {
 }
 
 // ── Techno HUD (offering page variant) ────────────────────────────────────
-const CYAN = "rgba(56,189,248,0.25)";
-const CYAN_T = "#38BDF8";
+const CYAN = "rgba(55,194,226,0.25)";
+const CYAN_T = "#37c2e2";
 
 function PricePill() {
   const rate = useDynamicRate();
@@ -275,7 +275,7 @@ function PricePill() {
     <span
       className="inline-flex items-center gap-2 px-3 py-1 text-xs shrink-0"
       style={{
-        backgroundColor: "rgba(56,189,248,0.08)",
+        backgroundColor: "rgba(55,194,226,0.08)",
         border: `1px solid ${CYAN}`,
         borderRadius: "2px",
         fontFamily: MONO,
@@ -312,7 +312,7 @@ function TechnoHUDBar({ hideFulfilment = false }: { hideFulfilment?: boolean }) 
     >
       <span
         className="text-[10px] tracking-widest uppercase shrink-0"
-        style={{ color: "rgba(56,189,248,0.5)", letterSpacing: "0.12em" }}
+        style={{ color: "rgba(55,194,226,0.5)", letterSpacing: "0.12em" }}
       >
         KIE™ LIVE
       </span>
@@ -341,7 +341,7 @@ function TechnoDeliveryToggle({ selected, onChange }: { selected: "drone" | "hyp
             onClick={() => onChange(opt)}
             className="flex-1 px-3 py-2.5 text-left transition-colors"
             style={{
-              backgroundColor: selected === opt ? "rgba(56,189,248,0.08)" : "transparent",
+              backgroundColor: selected === opt ? "rgba(55,194,226,0.08)" : "transparent",
               color: selected === opt ? CYAN_T : "rgba(232,230,225,0.30)",
               outline: selected === opt ? `1px solid ${CYAN_T}` : "1px solid transparent",
               outlineOffset: "-1px",
@@ -363,7 +363,7 @@ function ProductOptionSelector({ options }: { options: string[] }) {
     <div className="mb-6">
       <div
         className="text-[10px] tracking-[0.2em] uppercase mb-3"
-        style={{ color: "rgba(56,189,248,0.65)", fontFamily: MONO }}
+        style={{ color: "rgba(55,194,226,0.65)", fontFamily: MONO }}
       >
         Select nutrient product
       </div>
@@ -378,7 +378,7 @@ function ProductOptionSelector({ options }: { options: string[] }) {
               className="px-3 py-2 text-[10px] tracking-widest uppercase transition-colors"
               style={{
                 color: active ? "#0F172A" : CYAN_T,
-                backgroundColor: active ? CYAN_T : "rgba(56,189,248,0.05)",
+                backgroundColor: active ? CYAN_T : "rgba(55,194,226,0.05)",
                 border: `1px solid ${active ? CYAN_T : CYAN}`,
                 borderRadius: "2px",
                 fontFamily: MONO,
@@ -466,7 +466,7 @@ function TechnoDPPAccordion({ electronicsOnly = false }: { electronicsOnly?: boo
     <div className="mt-8" style={{ border: `1px solid ${CYAN}`, borderRadius: "2px" }}>
       <div
         className="px-4 py-2.5 text-[10px] tracking-widest uppercase"
-        style={{ borderBottom: `1px solid ${CYAN}`, color: "rgba(56,189,248,0.6)", fontFamily: MONO, backgroundColor: "rgba(56,189,248,0.04)", letterSpacing: "0.12em" }}
+        style={{ borderBottom: `1px solid ${CYAN}`, color: "rgba(55,194,226,0.6)", fontFamily: MONO, backgroundColor: "rgba(55,194,226,0.04)", letterSpacing: "0.12em" }}
       >
         DIGITAL PRODUCT PASSPORT POWERED BY BLOBCHAIN
       </div>
@@ -476,7 +476,7 @@ function TechnoDPPAccordion({ electronicsOnly = false }: { electronicsOnly?: boo
           <button
             onClick={() => setOpen(open === i ? null : i)}
             className="w-full flex items-center justify-between px-4 py-3 transition-colors"
-            style={{ fontFamily: MONO, fontSize: "10px", letterSpacing: "0.12em", color: open === i ? CYAN_T : "rgba(232,230,225,0.45)", backgroundColor: open === i ? "rgba(56,189,248,0.05)" : "transparent" }}
+            style={{ fontFamily: MONO, fontSize: "10px", letterSpacing: "0.12em", color: open === i ? CYAN_T : "rgba(232,230,225,0.45)", backgroundColor: open === i ? "rgba(55,194,226,0.05)" : "transparent" }}
           >
             <span>{tab.label}</span>
             <span style={{ opacity: 0.5 }}>{open === i ? "[ − ]" : "[ + ]"}</span>
@@ -498,7 +498,7 @@ function TechnoDPPAccordion({ electronicsOnly = false }: { electronicsOnly?: boo
         <button
           onClick={() => setOpen(open === 2 ? null : 2)}
           className="w-full flex items-center justify-between px-4 py-3 transition-colors"
-          style={{ fontFamily: MONO, fontSize: "10px", letterSpacing: "0.12em", color: open === 2 ? CYAN_T : "rgba(232,230,225,0.45)", backgroundColor: open === 2 ? "rgba(56,189,248,0.05)" : "transparent" }}
+          style={{ fontFamily: MONO, fontSize: "10px", letterSpacing: "0.12em", color: open === 2 ? CYAN_T : "rgba(232,230,225,0.45)", backgroundColor: open === 2 ? "rgba(55,194,226,0.05)" : "transparent" }}
         >
           <span>TAB-03 // CIRCULARITY &amp; USER LOG</span>
           <span style={{ opacity: 0.5 }}>{open === 2 ? "[ − ]" : "[ + ]"}</span>
@@ -688,7 +688,7 @@ export default function OfferingPage() {
             <InlineDossier
               description={offering.description}
               shortDescription={offering.shortDescription}
-              accentColor={isRegulated ? "rgba(192,74,42,0.8)" : isTechno ? "rgba(56,189,248,0.7)" : narrative.accent}
+              accentColor={isRegulated ? "rgba(192,74,42,0.8)" : isTechno ? "rgba(55,194,226,0.7)" : narrative.accent}
               ingredients={offering.ingredients}
             />
 

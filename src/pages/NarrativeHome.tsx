@@ -39,7 +39,7 @@ function useTypewriter(lines: string[], speed = 45, pause = 1800) {
 }
 
 // ── Blinking cursor ──────────────────────────────────────────────────────────
-function BlinkCursor({ color = "#38BDF8" }: { color?: string }) {
+function BlinkCursor({ color = "#37c2e2" }: { color?: string }) {
   const [on, setOn] = useState(true);
   useEffect(() => {
     const t = setInterval(() => setOn((v) => !v), 530);
@@ -51,8 +51,8 @@ function BlinkCursor({ color = "#38BDF8" }: { color?: string }) {
 // ── Animated price pill ──────────────────────────────────────────────────────
 const MONO = "'SF Mono', 'Cascadia Code', Consolas, ui-monospace, monospace";
 const HEADING = "'Sora', -apple-system, BlinkMacSystemFont, sans-serif";
-const CYAN = "rgba(56,189,248,0.25)";
-const CYAN_T = "#38BDF8";
+const CYAN = "rgba(55,194,226,0.25)";
+const CYAN_T = "#37c2e2";
 
 function PricePill() {
   const rate = useDynamicRate();
@@ -61,7 +61,7 @@ function PricePill() {
     <span
       className="inline-flex items-center gap-2 px-3 py-1 text-xs shrink-0"
       style={{
-        backgroundColor: "rgba(56,189,248,0.08)",
+        backgroundColor: "rgba(55,194,226,0.08)",
         border: `1px solid ${CYAN}`,
         borderRadius: "2px",
         fontFamily: MONO,
@@ -88,11 +88,11 @@ function TechnoHUD() {
   return (
     <div
       className="border-b px-4 sm:px-6 py-2 flex items-center gap-3 overflow-hidden"
-      style={{ backgroundColor: "rgba(56,189,248,0.04)", borderColor: CYAN, fontFamily: MONO }}
+      style={{ backgroundColor: "rgba(55,194,226,0.04)", borderColor: CYAN, fontFamily: MONO }}
     >
       <span
         className="text-[10px] tracking-widest uppercase shrink-0"
-        style={{ color: "rgba(56,189,248,0.5)", letterSpacing: "0.12em" }}
+        style={{ color: "rgba(55,194,226,0.5)", letterSpacing: "0.12em" }}
       >
         KIE™ LIVE
       </span>
@@ -172,7 +172,7 @@ export default function NarrativeHome() {
                 style={{
                   fontFamily: MONO,
                   color: isActive ? (isTechno ? CYAN_T : narrative.accent) : "rgba(232,230,225,0.35)",
-                  backgroundColor: isActive ? (isTechno ? "rgba(56,189,248,0.04)" : narrative.accent + "08") : "transparent",
+                  backgroundColor: isActive ? (isTechno ? "rgba(55,194,226,0.04)" : narrative.accent + "08") : "transparent",
                   letterSpacing: "0.14em",
                 }}
               >
@@ -217,7 +217,7 @@ export default function NarrativeHome() {
                     <span
                       className="absolute top-2.5 left-2.5 text-[14px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded-sm"
                       style={{
-                        backgroundColor: isTechno ? "rgba(56,189,248,0.15)" : narrative.accent,
+                        backgroundColor: isTechno ? "rgba(55,194,226,0.15)" : narrative.accent,
                         color: isTechno ? CYAN_T : "#1e2530",
                         border: isTechno ? `1px solid ${CYAN}` : undefined,
                         fontFamily: isTechno ? MONO : undefined,
@@ -251,7 +251,7 @@ export default function NarrativeHome() {
         style={{
           borderTop: `1px solid ${isTechno ? CYAN : "#3a4450"}`,
           borderBottom: `1px solid ${isTechno ? CYAN : "#3a4450"}`,
-          backgroundColor: isTechno ? "rgba(56,189,248,0.03)" : narrative.accent + "10",
+          backgroundColor: isTechno ? "rgba(55,194,226,0.03)" : narrative.accent + "10",
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">

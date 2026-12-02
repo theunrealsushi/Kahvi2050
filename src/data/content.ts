@@ -220,7 +220,7 @@ const techno: Narrative = {
   tagline: "",
   description: "The smart marketplace for next-generation beverage innovation. Discover AI-formulated products, precision automation services, and the community powering the fourth-wave coffee revolution.This narrative imagines a future where coffee continues to be central to life, but becomes more intentionally consumed, or rather, “dosed”. Scientific developments move at a rapid pace, inspired by a new era of space exploration, making sophisticated technology accessible to anyone on earth who can afford it. AI is peripheral to these developments, being utilized only for narrow, functional tasks. The presented values of energy conservation, circularity and optimisation, all have fingerprints of a world that is trying to leverage technology to live a comfortable life within planetary boundaries. Technology also acts as a connector in old or new ways, as humans still value social relationships with other humans. In addition to this, technology is also widely used to connect with animals and plants. This technologically managed future comes with trade-offs – unprecedented personal data collection and inevitable adoption by humans who cannot afford to be left behind.",
   heroSubtext: "Powered by Kahvi Intelligence Engine™ — Real-time personalisation active",
-  accent: "#66B8AC",
+  accent: "#37c2e2",
   secondary: "#5f7a6e",
   feel: "sleek",
   categories: [
@@ -252,7 +252,9 @@ const techno: Narrative = {
           image: "/images/zero-gravity-coffee.png",
           shortDescription: "A self-brewing coffee mug with vaccuum technology. Invented for space. Now available for everyone.",
           description: [
-            ""
+            "",
+            "",
+            "",
           ],
           price: "€268.00",
           ctaLabel: "Add to Cart",
@@ -268,7 +270,9 @@ const techno: Narrative = {
           creatorCreditPlacement: "details",
           shortDescription: "Your smart watch or health ring has a code that can be scanned to read your health profiles.",
           description: [
-            ""
+            "",
+            "",
+            "",
           ],
           price: "€2.99 / month",
           ctaLabel: "Purchase Unique BioZip",
@@ -276,6 +280,7 @@ const techno: Narrative = {
         {
           id: "coffee-machine-sleep-tracker",
           name: "Coffee Machine Sleep Tracker",
+          image: "/images/coffee-machine-sleep-tracker.png",
           creatorCredit: [
             "Co-created with Mantė Žygelytė.",
             "In a world where devices keep talking to each other, one's smart watch can tell one's coffee machine how well they slept and it will adjust the caffeine dose accordingly. This can help avoid unnecessary coffee consumption and optimise caffeine intake, saving money and reducing addiction.",
@@ -283,7 +288,9 @@ const techno: Narrative = {
           creatorCreditPlacement: "after-dpp",
           shortDescription: "",
           description: [
-            "The Sleep Tracker module bridges your existing brewer and your sleep data, learning the relationship between your consumption timing and your recovery quality. It attaches magnetically to the base of any 2050 compatible machine. Scan your smart watch or ring to calibrate the module and begin adjusting your brew. The module has a 3-year battery life and is fully field-serviceable. It comes with 6 months of refillable CafeeboTM coffee alternative. Additional Cafeebo can be purchased through the Kahvi 2050 website."
+            "The Sleep Tracker module bridges your existing brewer and your sleep data, learning the relationship between your consumption timing and your recovery quality. It attaches magnetically to the base of any 2050 compatible machine. Scan your smart watch or ring to calibrate the module and begin adjusting your brew. The module has a 3-year battery life and is fully field-serviceable. It comes with 6 months of refillable CafeeboTM coffee alternative. Additional Cafeebo can be purchased through the Kahvi 2050 website.",
+            "",
+            "",
           ],
           price: "€89.00",
           ctaLabel: "Add to Cart",
@@ -298,6 +305,7 @@ const techno: Narrative = {
         {
           id: "paradigm-shift-infusions-bar",
           name: "Paradigm Shift Infusions Bar",
+          image: "/images/paradigm-shift-infusions.png",
           creatorCredit: [
             "Co-Created with N, a Helsinki-based chef.",
             "Paradigm Shift Bar creates nutritious drinks from the post-consumer nutrients, imparting both flavour and caffeine.",
@@ -305,7 +313,9 @@ const techno: Narrative = {
           creatorCreditPlacement: "details",
           shortDescription: "A smoothie and mocktails bar that offers post-consumer nutrient infusions, including coffee.",
           description: [
-            "Walk-ins are welcome during off-peak hours (10:00–12:00, 14:30–16:30). Peak-hour slots require a 15-minute advance reservation through the app."   
+            "Walk-ins are welcome during off-peak hours (10:00–12:00, 14:30–16:30). Peak-hour slots require a 15-minute advance reservation through the app.",
+            "",
+            "",
             ],
           price: "€9.50–€18.00",
           ctaLabel: "Book a Seat",
@@ -313,6 +323,7 @@ const techno: Narrative = {
         {
           id: "hologram-farmer",
           name: "Hologram Farmer",
+          image: "/images/hologram-farmer.png",
           creatorCredit: [
             "Co-created with Alejandro Arce.",
             "The Hologram Farmer was introduced as a way to bring technology to cafes in an experiential way without the isolation of personal devices. This was a way to connect the producer with the coffee consumer, helping them underatnd the true value of coffee and the journey from bean-to-cup.",
@@ -320,7 +331,9 @@ const techno: Narrative = {
           creatorCreditPlacement: "details",
           shortDescription: "A hologram coffee farmer from sits across the table from you at a café and tells you about the process.",
           description: [
-            "Our cafe in Vallila offers a unique experience - drink coffee with your coffee farmer. The hologram of the farmer sits across the table from you, tells you about the process of growing coffee. they also tell you about their life, their family and aspirations."
+            "Our cafe in Vallila offers a unique experience - drink coffee with your coffee farmer. The hologram of the farmer sits across the table from you, tells you about the process of growing coffee. they also tell you about their life, their family and aspirations.",
+            "",
+            "",
           ],
           price: "€55.00 / session",
           ctaLabel: "Book a Table",
@@ -328,11 +341,15 @@ const techno: Narrative = {
         {
           id: "robot-barista",
           name: "Robot Barista",
+          image: "/images/robot-barista.png",
           shortDescription: "An AI enabled system at cafés takes orders, makes recommendations, brews espresso shots and orders new coffee when its out. It can tailor the caffeine, acidity and fat content to suit your health profile.",
           description: [
-            ""
+            "",
+            "",
+            "",
           ],
-          price: "From €480.00 / day",
+          price: "From €480.00",
+          priceLabel: "RENTAL PRICE PER MONTH",
           ctaLabel: "Get a Quote",
         },
       ],
@@ -345,6 +362,7 @@ const techno: Narrative = {
         {
           id: "internood-community",
           name: "Internood Community",
+          image: "/images/internood-community.png",
           creatorCredit: [
             "Co-Created with Lari Salomaa.",
             "The global tribe was imagined as a digital platform that promotes radical transparency and producer equality. The members of the tribe are global coffee lovers, enthusiasts, producers and industry professionals who are concerned about the future of agriculture.",
@@ -353,7 +371,8 @@ const techno: Narrative = {
           shortDescription: "A global fourth-wave community of farmers, business owners, technologists and innovators working at the intersection of agriculture, drink innovation and beverage culture.",
           description: [
             "Membership includes: access to the Internood private forum, a monthly digest of pre-publication research, priority tickets to Kahvi 2050 events, and a profile in the community directory. Members regularly collaborate on open-source tooling, share job opportunities, and peer-review each other's technical work.",
-            "Applications are reviewed monthly. Applicants are asked to provide a brief professional biography and a short statement of interest. 80% of applications are accepted. Student memberships are available at a reduced rate for registered higher education students."
+            "Applications are reviewed monthly. Applicants are asked to provide a brief professional biography and a short statement of interest. 80% of applications are accepted. Student memberships are available at a reduced rate for registered higher education students.",
+            ""
           ],
           price: "€42.00 / year",
           priceLabel: "ANNUAL MEMBERSHIP",
@@ -362,9 +381,12 @@ const techno: Narrative = {
         {
           id: "tech-forests",
           name: "Tech Forests",
+          image: "/images/tech-forests-circuit.png",
           shortDescription: "A forest ecosystem planted by human technologists and managed by mushrooms.",
           description: [
-            ""
+            "",
+            "",
+            "",
           ],
           price: "Free — open enrolment",
           ctaLabel: "Join the Programme",
@@ -460,7 +482,7 @@ const crafted: Narrative = {
         {
           id: "baristas-choice",
           name: "Barista's Selection",
-          image: "/images/baristas-selection.png",
+          image: "/images/baristas-selection-2052.png",
           creatorCredit: [
             "Co-created with Mirka Nieminen.",
             "Coffee enthusiasts line up for the release of limited edition coffee blends by their favourite barista, the way people used to wait in line for the new iPhone back in the 020's. These coffees are legit, because if you can’t trust your local barista, who can you even trust?",
@@ -503,7 +525,7 @@ const crafted: Narrative = {
         {
           id: "rite-of-passage",
           name: "Coming of Age",
-          image: "/images/coming-of-age.png",
+          image: "/images/wilderness-ritual.png",
           purchaseNote: "Prices Include venue booking, tarot reading, chef’s menu, bean curation and packaging, and ceremony.",
           creatorCredit: [
             "Co-created with Jari Kujala, Mirka Nieminen and Anja Presnukhina",
@@ -522,6 +544,7 @@ const crafted: Narrative = {
         {
           id: "cynical-trials",
           name: "Cynical Trials",
+          image: "/images/cynical-trials.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "If we need to develop new flavour notes for new coffee species, customers can play an active role in co-creating these flavour notes through sampling and feedback. For this reason, Sasha imagines participating in a cynical trial (a play on clinical trial).",
@@ -547,6 +570,7 @@ const crafted: Narrative = {
         {
           id: "barista-exchange",
           name: "Crop-to-Cup Fellowship",
+          image: "/images/crop-to-cup.png",
            creatorCredit: [
             "Co-created with Frans Piuva and Anja Presnukhina",
             "The exchange programme was envisioned as both cultural and developmental. Finnish professionals would learn from production environments while farmers would learn about where their crop ends up in a consumption environment in Finland. The exchange could lead to R & D and recognise farmers as 'professionals'.",
