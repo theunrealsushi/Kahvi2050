@@ -63,3 +63,19 @@ html, body, #root {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+button:not(:disabled) {
+  cursor: pointer;
+  transition-property: filter, opacity, color, background-color, border-color, transform;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}

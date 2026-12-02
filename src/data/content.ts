@@ -124,7 +124,7 @@ const regulated: Narrative = {
           id: "kahvi-museo",
           name: "Kahvi Museo",
           image: "/images/kahvi-museo.png",
-          priceLabel: "ADULT TICKET // VAT INCLUDED",
+          priceLabel: "Adult ticket // VAT included",
           creatorCredit: [
             "Co-created with Frans Piuva and Jari Kujala",
             "Frans envisioned a small museum that teaches the history of coffee, how its cultivation affects the environment and what the future of coffee might look like. Jari imagined a lot of interactivity aimed at youth, including games to discover the origin of different beans. Additionally, the dangers of coffee addiction are demonstrated through an escape room puzzle.",
@@ -164,8 +164,7 @@ const regulated: Narrative = {
             "Services include batch origin ledger, carbon offset calculation and certification, waste stream reporting, and automated compliance submissions.",
             "Ledgers are powered by Blobchain 4.0. Visit FEDL’s Website to see all available services. "
           ],
-          price: "From €280.00 / month",
-          ctaLabel: "Request a Demo",
+          ctaLabel: "Visit Official Website",
         },
         {
           id: "post-consumer-nutrients",
@@ -206,7 +205,7 @@ const regulated: Narrative = {
             "Come experience an cultural party with different rituals from global citizens and special botanical drinks. Meet like-minded people, dance all night to the beats from surprise DJ's. Location will be communicated before the event."
           ],
           price: "€25.00",
-          priceLabel: "SUGGESTED DONATION PER PERSON",
+          priceLabel: "Suggested donation per person",
           ctaLabel: "Sign up to guest list",
         },
       ],
@@ -238,7 +237,7 @@ const techno: Narrative = {
           ],
           creatorCreditPlacement: "after-dpp",
           productOptions: ["Oil", "Binder", "Glitter", "Pigment", "Caffeine"],
-          priceLabel: "PRICE RANGE PER KG",
+          priceLabel: "Price range per kg",
           shortDescription: "Refined nutrients recovered from post-consumer coffee grounds and prepared as industrial product inputs.",
           description: [
             "Choose between oil, binder, glitter, pigment and caffeine. Each nutrient stream is analysed, isolated and packaged by application, ready for use in food, material and creative industries."
@@ -326,7 +325,7 @@ const techno: Narrative = {
           image: "/images/hologram-farmer.png",
           creatorCredit: [
             "Co-created with Alejandro Arce.",
-            "The Hologram Farmer was introduced as a way to bring technology to cafes in an experiential way without the isolation of personal devices. This was a way to connect the producer with the coffee consumer, helping them underatnd the true value of coffee and the journey from bean-to-cup.",
+            "The Hologram Farmer was introduced as a way to bring technology to cafes in an experiential way without the isolation of personal devices. This was a way to connect the producer with the coffee consumer, helping them understand the true value of coffee and the journey from bean-to-cup.",
           ],
           creatorCreditPlacement: "details",
           shortDescription: "A hologram coffee farmer from sits across the table from you at a café and tells you about the process.",
@@ -342,14 +341,18 @@ const techno: Narrative = {
           id: "robot-barista",
           name: "Robot Barista",
           image: "/images/robot-barista.png",
-          shortDescription: "An AI enabled system at cafés takes orders, makes recommendations, brews espresso shots and orders new coffee when its out. It can tailor the caffeine, acidity and fat content to suit your health profile.",
+          creatorCredit: [
+            "Co-created with Alejandro Arce and Frans Piuva.",
+            "Data enabled coffee machines built on algorithms and automation could improve efficiency and reduce the administrative burden in offices and grocery stores. The robots could also be trained with smartwatch data of regular customers to brew coffees that suit individual health and taste preferences, while reducing waste.",
+          ],
+          shortDescription: "This AI enabled system at cafés takes orders, makes recommendations, brews espresso shots and orders new coffee when its out. It can tailor the caffeine, acidity and fat content to suit your health profile.",
           description: [
-            "",
-            "",
+            "The BioZip module learns and tailors  caffeine, acidity and fat content to suit your customers' health profiles.",
+            "The Renutrient module processes spent grounds into pellets ready for post-consumer processing",
             "",
           ],
           price: "From €480.00",
-          priceLabel: "RENTAL PRICE PER MONTH",
+          priceLabel: "Rental price per month",
           ctaLabel: "Get a Quote",
         },
       ],
@@ -375,21 +378,26 @@ const techno: Narrative = {
             ""
           ],
           price: "€42.00 / year",
-          priceLabel: "ANNUAL MEMBERSHIP",
+          priceLabel: "Annual membership",
           ctaLabel: "Apply Now",
         },
         {
           id: "tech-forests",
           name: "Tech Forests",
           image: "/images/tech-forests-circuit.png",
+          creatorCredit: [
+            "Co-Created with an anonymous civil engineer at Helsinki Coffee Week 2026.",
+            "The tech forests were inspired by the trend of carbon credit investing, to preserve forests while providing food and having a space for nature-connected-technology development. Bacteria, fungi and livestock could co-exist to create self-sustaining ecosystems. A diverse human community too co-exists with other natural stakeholders.",
+          ],
           shortDescription: "A forest ecosystem planted by human technologists and managed by mushrooms.",
           description: [
-            "",
-            "",
-            "",
+            "Tired of the crowded city life but find the villages too boring? Introducing Tech Forest Settlements! The self-sustaining ecosystem has been curated with animals, fungi and pollinators.",
+            "Water-cleaning systems using bacteria and mycelial lighting solutions are being developed live here! ",
+            "The brand new Nordic Coffee Forest now has both hot-seats and dorms. Come explore options in this inclusive and diverse techie community.",
           ],
-          price: "Free — open enrolment",
-          ctaLabel: "Join the Programme",
+          price: "€79.99–€17,999",
+          priceLabel: "Price per month",
+          ctaLabel: "Apply for a space",
         },
       ],
     },
@@ -494,7 +502,7 @@ const crafted: Narrative = {
             "Coffee enthusiasts line up for the release of  limited edition coffee blends by their favourite barista, the way people used to wait in line for the new iphone back in the 020's."
           ],
           price: "€18.99",
-          priceLabel: "PRICE PER 250G",
+          priceLabel: "Price per 250g",
           ctaLabel: "Subscribe",
         },
       ],
@@ -519,7 +527,7 @@ const crafted: Narrative = {
             "Workshops are held at the Roasters Association's Bean Dispensaries. A full schedule is published at the start of each season."
           ],
           price: "€35.55",
-          priceLabel: "PRICE PER PERSON FOR ONE WORKSHOP",
+          priceLabel: "Price per person for one workshop",
           ctaLabel: "Browse the Schedule",
         },
         {
@@ -556,7 +564,7 @@ const crafted: Narrative = {
             ""
           ],
           price: "€5.50",
-          priceLabel: "PRICE FOR MEMBERSHIP",
+          priceLabel: "Price for membership",
           hideAvailability: true,
           ctaLabel: "Apply to be a Taste Curator",
         },

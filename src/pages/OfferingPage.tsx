@@ -226,6 +226,179 @@ function UndergroundInviteModal({ onClose }: { onClose: () => void }) {
   );
 }
 
+function BookingModal({
+  offeringName,
+  accent,
+  onClose,
+}: {
+  offeringName: string;
+  accent: string;
+  onClose: () => void;
+}) {
+  const [date, setDate] = useState("");
+  const [phone, setPhone] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(0);
+  const [calendarYear, setCalendarYear] = useState(2050);
+  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  const firstWeekday = (new Date(calendarYear, calendarMonth, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+  const atFirstMonth = calendarYear === 2050 && calendarMonth === 0;
+  const atLastMonth = calendarYear === 2052 && calendarMonth === 11;
+
+  function moveMonth(direction: -1 | 1) {
+    const nextMonth = calendarMonth + direction;
+    if (nextMonth < 0) {
+      setCalendarYear((year) => year - 1);
+      setCalendarMonth(11);
+    } else if (nextMonth > 11) {
+      setCalendarYear((year) => year + 1);
+      setCalendarMonth(0);
+    } else {
+      setCalendarMonth(nextMonth);
+    }
+  }
+
+  function selectDay(day: number) {
+    setDate(`${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`);
+  }
+
+  function submitBooking(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (date && phone.trim()) setConfirmed(true);
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center"
+      style={{ backgroundColor: "rgba(0,0,0,0.82)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+      onClick={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <div
+        className="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto mx-4 p-7"
+        style={{ backgroundColor: "#111827", border: `1px solid ${accent}80`, borderRadius: "4px", fontFamily: "'Roboto Mono', monospace" }}
+      >
+        {confirmed ? (
+          <div className="flex flex-col gap-6">
+            <div>
+              <p className="text-[10px] tracking-[0.25em] uppercase" style={{ color: accent }}>Request received</p>
+              <h2 className="mt-3 text-2xl font-semibold text-[#e8e6e1]" style={{ fontFamily: HEADING }}>
+                Date selected
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#e8e6e1]/60">
+                Your request for {offeringName} is set for{" "}
+                {new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { dateStyle: "long" })}.
+                Confirmation will be sent to {phone}.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full py-3 text-xs font-semibold tracking-widest uppercase hover:opacity-90 transition-opacity"
+              style={{ backgroundColor: accent, color: "#0F172A" }}
+            >
+              Close
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submitBooking}>
+            <p className="text-[10px] tracking-[0.25em] uppercase" style={{ color: accent }}>Booking request</p>
+            <h2 className="mt-3 text-2xl font-semibold text-[#e8e6e1]" style={{ fontFamily: HEADING }}>
+              Select a date
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#e8e6e1]/55">
+              Choose your preferred date for {offeringName} and provide a phone number for confirmation.
+            </p>
+            <div className="mt-6">
+              <span className="block text-[10px] tracking-widest uppercase text-[#e8e6e1]/40 mb-2">Preferred date</span>
+              <div className="border border-[#3a4450] bg-black/20 p-3">
+                <div className="flex items-center justify-between mb-3">
+                  <button
+                    type="button"
+                    onClick={() => moveMonth(-1)}
+                    disabled={atFirstMonth}
+                    aria-label="Previous month"
+                    className="w-8 h-8 text-sm disabled:opacity-20"
+                    style={{ color: accent }}
+                  >
+                    ←
+                  </button>
+                  <div className="text-xs font-medium tracking-[0.12em] uppercase text-[#e8e6e1]" style={{ fontFamily: HEADING }}>
+                    {monthNames[calendarMonth]} {calendarYear}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => moveMonth(1)}
+                    disabled={atLastMonth}
+                    aria-label="Next month"
+                    className="w-8 h-8 text-sm disabled:opacity-20"
+                    style={{ color: accent }}
+                  >
+                    →
+                  </button>
+                </div>
+                <div className="grid grid-cols-7 gap-1">
+                  {weekdays.map((weekday) => (
+                    <div key={weekday} className="py-1 text-center text-[9px] uppercase text-[#e8e6e1]/30">
+                      {weekday}
+                    </div>
+                  ))}
+                  {Array.from({ length: firstWeekday }, (_, index) => (
+                    <span key={`empty-${index}`} aria-hidden="true" />
+                  ))}
+                  {Array.from({ length: daysInMonth }, (_, index) => {
+                    const day = index + 1;
+                    const dayValue = `${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                    const selected = dayValue === date;
+                    return (
+                      <button
+                        key={day}
+                        type="button"
+                        onClick={() => selectDay(day)}
+                        aria-label={`${monthNames[calendarMonth]} ${day}, ${calendarYear}`}
+                        aria-pressed={selected}
+                        className="aspect-square text-[11px] border"
+                        style={{
+                          color: selected ? "#0F172A" : "#e8e6e1",
+                          backgroundColor: selected ? accent : "transparent",
+                          borderColor: selected ? accent : "transparent",
+                        }}
+                      >
+                        {day}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+            <label className="block mt-4">
+              <span className="block text-[10px] tracking-widest uppercase text-[#e8e6e1]/40 mb-2">Phone number</span>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                autoComplete="tel"
+                placeholder="+358 40 123 4567"
+                required
+                className="w-full px-4 py-3 bg-black/20 border border-[#3a4450] text-sm text-[#e8e6e1] outline-none"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={!date || !phone.trim()}
+              className="mt-6 w-full py-3 text-xs font-semibold tracking-widest uppercase hover:opacity-90 transition-opacity disabled:opacity-35"
+              style={{ backgroundColor: accent, color: "#0F172A" }}
+            >
+              Confirm preferred date
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── Delivery / Pick-up toggle (Regulated narrative only) ───────────────────
 function DeliveryToggle() {
   const [selected, setSelected] = useState<"delivery" | "pickup">("delivery");
@@ -581,6 +754,7 @@ export default function OfferingPage() {
   const [cartCount, setCartCount] = useState(0);
   const [cartFlash, setCartFlash] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   if (!narrative || !category || !offering) return <Navigate to="/" replace />;
 
@@ -596,10 +770,13 @@ export default function OfferingPage() {
   const isParadigmShift = offering.id === "paradigm-shift-infusions-bar";
   const isHologramFarmer = offering.id === "hologram-farmer";
   const isInternood = offering.id === "internood-community";
+  const isTechForests = offering.id === "tech-forests";
+  const isFEDL = offering.id === "finnish-environmental-data-lab";
   const isComingOfAge = offering.id === "rite-of-passage";
   const isInformationalListing = isRegulated && offering.id === "post-consumer-nutrients";
-  const hideTechnoLogistics = isBioZip || isParadigmShift || isHologramFarmer || isInternood;
-  const hideOfferingMeta = isComingOfAge || isBeanUnderground || hideTechnoLogistics;
+  const isBookingOffering = /(book|reserve|tour|ticket|schedule)/i.test(offering.ctaLabel);
+  const hideTechnoLogistics = isBioZip || isParadigmShift || isHologramFarmer || isInternood || isTechForests;
+  const hideOfferingMeta = isComingOfAge || isBeanUnderground || isFEDL || hideTechnoLogistics;
   const hideCraftedAvailability = isCrafted && (categoryId === "services" || categoryId === "community");
   const verificationMode: VerificationMode = isVeryBerry ? "booking" : isKahviMuseo ? "ticket" : "ration";
   const otherOfferings = category.offerings.filter((o) => o.id !== offeringId).slice(0, 3);
@@ -625,6 +802,13 @@ export default function OfferingPage() {
     >
       {verifyOpen && <CitizenVerificationModal onClose={() => setVerifyOpen(false)} mode={verificationMode} />}
       {inviteOpen && <UndergroundInviteModal onClose={() => setInviteOpen(false)} />}
+      {bookingOpen && (
+        <BookingModal
+          offeringName={offering.name}
+          accent={narrative.accent}
+          onClose={() => setBookingOpen(false)}
+        />
+      )}
 
       {/* Sticky header band — Nav + HUD for techno, just Nav otherwise */}
       <div className="sticky top-0 z-40">
@@ -694,14 +878,14 @@ export default function OfferingPage() {
 
             {offering.productOptions && <ProductOptionSelector options={offering.productOptions} />}
 
-            {!isVeryBerry && !isInformationalListing && (
+            {!isVeryBerry && !isInformationalListing && !isFEDL && (
               <div
                 className="py-6 flex items-end justify-between"
                 style={{ borderTop: `1px solid ${isRegulated ? "rgba(255,255,255,0.15)" : "#3a4450"}` }}
               >
                 <div>
                   <div className="text-xs text-[#e8e6e1]/30 mb-1" style={{ fontFamily: isRegulated ? MONO : undefined }}>
-                    {isRegulated ? offering.priceLabel ?? `PRICE PER ${offering.priceUnit ?? "250G"} // VAT INCLUDED` : offering.priceLabel ?? "Price"}
+                    {isRegulated ? offering.priceLabel ?? `Price per ${offering.priceUnit ?? "250g"} // VAT included` : offering.priceLabel ?? "Price"}
                   </div>
                   <div className="text-2xl font-semibold" style={{ color: narrative.accent, fontFamily: isRegulated ? MONO : undefined }}>
                     {offering.price}
@@ -716,7 +900,7 @@ export default function OfferingPage() {
             )}
 
             {/* Delivery toggle — regulated */}
-            {isRegulated && !isVeryBerry && !isKahviMuseo && !isBeanUnderground && !isInformationalListing && <DeliveryToggle />}
+            {isRegulated && !isVeryBerry && !isKahviMuseo && !isBeanUnderground && !isInformationalListing && !isFEDL && <DeliveryToggle />}
 
             {/* Delivery toggle — techno */}
             {isTechno && !hideTechnoLogistics && (
@@ -724,7 +908,14 @@ export default function OfferingPage() {
             )}
 
             {/* CTA */}
-            {isBeanUnderground ? (
+            {isFEDL ? (
+              <button
+                className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
+                style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
+              >
+                [ VISIT OFFICIAL WEBSITE ]
+              </button>
+            ) : isBeanUnderground ? (
               <button
                 onClick={() => setInviteOpen(true)}
                 className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
@@ -734,7 +925,7 @@ export default function OfferingPage() {
               </button>
             ) : isInformationalListing ? (
               <button
-                onClick={() => setVerifyOpen(true)}
+                onClick={() => setBookingOpen(true)}
                 className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
                 style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
               >
@@ -742,7 +933,7 @@ export default function OfferingPage() {
               </button>
             ) : (isRegulated ? (
               <button
-                onClick={() => setVerifyOpen(true)}
+                onClick={() => isBookingOffering ? setBookingOpen(true) : setVerifyOpen(true)}
                 className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
                 style={{ backgroundColor: "#e8e6e1", color: "#0F172A", fontFamily: MONO, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "2px" }}
               >
@@ -754,7 +945,7 @@ export default function OfferingPage() {
               </button>
             ) : isTechno ? (
               <button
-                onClick={addToCart}
+                onClick={isBookingOffering ? () => setBookingOpen(true) : addToCart}
                 className="w-full py-3.5 text-xs font-semibold tracking-widest uppercase transition-all duration-150 hover:opacity-90 active:scale-[0.99]"
                 style={{
                   backgroundColor: cartFlash ? "#10B981" : CYAN_T,
@@ -782,12 +973,17 @@ export default function OfferingPage() {
                         ? cartFlash
                           ? "✓ APPLICATION SENT"
                           : "[ APPLY NOW ]"
+                        : isTechForests
+                          ? cartFlash
+                            ? "✓ APPLICATION SENT"
+                            : "[ APPLY FOR A SPACE ]"
                   : cartFlash
                     ? `✓ ADDED TO CART (${cartCount})`
                     : `[ ADD TO CART — ${offering.price} ]`}
               </button>
             ) : (
               <button
+                onClick={isBookingOffering ? () => setBookingOpen(true) : undefined}
                 className="w-full py-3.5 text-sm font-semibold tracking-wide rounded-sm transition-all duration-200 hover:opacity-85 active:scale-[0.99]"
                 style={{ backgroundColor: narrative.accent, color: "#1e2530" }}
               >
