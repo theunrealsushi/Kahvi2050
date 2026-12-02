@@ -493,7 +493,7 @@ const crafted: Narrative = {
           image: "/images/baristas-selection-2052.png",
           creatorCredit: [
             "Co-created with Mirka Nieminen.",
-            "Coffee enthusiasts line up for the release of limited edition coffee blends by their favourite barista, the way people used to wait in line for the new iPhone back in the 020's. These coffees are legit, because if you can’t trust your local barista, who can you even trust?",
+            "Coffee enthusiasts line up for the release of limited edition coffee blends by their favourite barista, the way people used to wait in line for the new iPhone back in the 020's. These coffees are legit, because if you can’t trust your local barista, who can you even trust? Since this is reminiscent of the Finnish tradition of lining up for buckets,the coffee beans are sold in a bucket.",
           ],
           shortDescription: "A subscription service curated entirely by cooperative baristas",
           description: [
