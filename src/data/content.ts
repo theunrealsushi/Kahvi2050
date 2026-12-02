@@ -57,7 +57,7 @@ const regulated: Narrative = {
         {
           id: "delicious-alternatives",
           name: "Cafeebo™ Delicious Alternatives",
-          image: "../images/cafeebo-delicious-alternatives.png",
+          image: "./images/cafeebo-delicious-alternatives.png",
           priceUnit: "500G",
           creatorCredit: [
             "Co-created with anonymous contributors.",
@@ -82,7 +82,7 @@ const regulated: Narrative = {
         {
           id: "blends",
           name: "Heritage Blends",
-          image: "../images/heritage-blends.png",
+          image: "./images/heritage-blends.png",
           creatorCredit: [
             "Co-created with Jari Kujala.",
             "When coffee becomes scarce and expensive, Finns take a page from their resilient past and blend their coffee with chicory root and barley, helping it go a long way while adding a signature toasty flavour.",
@@ -105,7 +105,7 @@ const regulated: Narrative = {
         {
           id: "bean-dispensary",
           name: "The Bean Dispensary",
-          image: "../images/bean-dispensary.png",
+          image: "./images/bean-dispensary.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "The Finnish Coffee Roasters Association ensures that all coffee brought into the country is produced according to European Union Deforestation Regulation 4.0. The coffee is tested for purity. Package-free dispensers prevent waste. Youth under 18 are given limited ration to prevent addiction.",
