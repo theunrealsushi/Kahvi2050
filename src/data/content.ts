@@ -218,7 +218,7 @@ const techno: Narrative = {
   name: "Technosolutionist Future",
   tagline: "",
   description: "The smart marketplace for next-generation beverage innovation. Discover AI-formulated products, precision automation services, and the community powering the fourth-wave coffee revolution.This narrative imagines a future where coffee continues to be central to life, but becomes more intentionally consumed, or rather, “dosed”. Scientific developments move at a rapid pace, inspired by a new era of space exploration, making sophisticated technology accessible to anyone on earth who can afford it. AI is peripheral to these developments, being utilized only for narrow, functional tasks. The presented values of energy conservation, circularity and optimisation, all have fingerprints of a world that is trying to leverage technology to live a comfortable life within planetary boundaries. Technology also acts as a connector in old or new ways, as humans still value social relationships with other humans. In addition to this, technology is also widely used to connect with animals and plants. This technologically managed future comes with trade-offs – unprecedented personal data collection and inevitable adoption by humans who cannot afford to be left behind.",
-  heroSubtext: "Powered by Kahvi Intelligence Engine™ — Real-time personalisation active",
+  heroSubtext: "Powered by a real-time Kahvi Intelligence Engine",
   accent: "#37c2e2",
   secondary: "#5f7a6e",
   feel: "sleek",
