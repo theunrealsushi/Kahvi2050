@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
     ],
+    base: '/Kahvi2050/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
