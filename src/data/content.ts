@@ -57,7 +57,7 @@ const regulated: Narrative = {
         {
           id: "delicious-alternatives",
           name: "Cafeebo™ Delicious Alternatives",
-          image: "/images/cafeebo-delicious-alternatives.png",
+          image: "../images/cafeebo-delicious-alternatives.png",
           priceUnit: "500G",
           creatorCredit: [
             "Co-created with anonymous contributors.",
@@ -82,7 +82,7 @@ const regulated: Narrative = {
         {
           id: "blends",
           name: "Heritage Blends",
-          image: "/images/heritage-blends.png",
+          image: "../images/heritage-blends.png",
           creatorCredit: [
             "Co-created with Jari Kujala.",
             "When coffee becomes scarce and expensive, Finns take a page from their resilient past and blend their coffee with chicory root and barley, helping it go a long way while adding a signature toasty flavour.",
@@ -105,7 +105,7 @@ const regulated: Narrative = {
         {
           id: "bean-dispensary",
           name: "The Bean Dispensary",
-          image: "/images/bean-dispensary.png",
+          image: "../images/bean-dispensary.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "The Finnish Coffee Roasters Association ensures that all coffee brought into the country is produced according to European Union Deforestation Regulation 4.0. The coffee is tested for purity. Package-free dispensers prevent waste. Youth under 18 are given limited ration to prevent addiction.",
@@ -123,7 +123,7 @@ const regulated: Narrative = {
         {
           id: "kahvi-museo",
           name: "Kahvi Museo",
-          image: "/images/kahvi-museo.png",
+          image: "./images/kahvi-museo.png",
           priceLabel: "Adult ticket // VAT included",
           creatorCredit: [
             "Co-created with Frans Piuva and Jari Kujala",
@@ -140,7 +140,7 @@ const regulated: Narrative = {
         {
           id: "very-berry",
           name: "Very Berry",
-          image: "/images/very-berry.png",
+          image: "./images/very-berry.png",
           creatorCredit: [
             "Co-created with Ha Nguyen and Alejandro Arce.",
             "For Ha, a local signature drink blending cascara with Finnish berries becomes the starting point for a wildly popular café chain serving food and drinks made of unutilised coffee plant parts. Alejandro imagines specific recipes that use cascara and other underutilised coffee plant parts to create unique garnishings.",
@@ -157,7 +157,7 @@ const regulated: Narrative = {
         {
           id: "finnish-environmental-data-lab",
           name: "Finnish Environmental Data Lab",
-          image: "/images/finnish-environmental-data-lab.png",
+          image: "./images/finnish-environmental-data-lab.png",
           shortDescription: "Finnish Environmental Data Lab (FEDL) designs circular benchmarks for industries and discovers best practices through analysis of big data.",
           description: [
             "While the effects of climate change, raw material availability and pollution are continuously monitored FEDL aims to transition to closed-loop systems through evidence-based research. ",
@@ -169,7 +169,7 @@ const regulated: Narrative = {
         {
           id: "post-consumer-nutrients",
           name: "Renutrient Centre",
-          image: "/images/renutrient-centre.png",
+          image: "./images/renutrient-centre.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "Sasha felt that it was not enough to collect coffee grounds at scale, but there was a need to analyse their properties more carefully, such as oils, nutrients and pigments that could be useful for other industries. This led to the need for an exclusive research and processing unit.",
@@ -194,7 +194,7 @@ const regulated: Narrative = {
         {
           id: "ive-bean-underground",
           name: "Bean Underground",
-          image: "/images/bean-underground.png",
+          image: "./images/bean-underground.png",
           creatorCredit: [
             "Co-created with Catalina Biemans.",
             "When coffee becomes regulated and hard to source, a young, underground movement erupts, hosting parties with smuggled beans and exploring coffee rituals from different parts of the world.",
@@ -230,7 +230,7 @@ const techno: Narrative = {
         {
           id: "post-consumer-nutrients-2",
           name: "Post Consumer Nutrients",
-          image: "/images/post-consumer-nutrients-techno.png",
+          image: "./images/post-consumer-nutrients-techno.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "Sasha felt that it was not enough to collect coffee grounds at scale, but there was a need to analyse their properties more carefully, such as oils, nutrients and pigments that could be useful for other industries. This led to the need for an exclusive research and processing unit.",
@@ -248,7 +248,7 @@ const techno: Narrative = {
         {
           id: "zero-gravity-coffee",
           name: "Zero Gravity Brew-mug",
-          image: "/images/zero-gravity-coffee.png",
+          image: "./images/zero-gravity-coffee.png",
           shortDescription: "A self-brewing coffee mug with vaccuum technology. Invented for space. Now available for everyone.",
           description: [
             "",
@@ -261,7 +261,7 @@ const techno: Narrative = {
         {
           id: "dr-device",
           name: "BioZip",
-          image: "/images/biozip.png",
+          image: "./images/biozip.png",
           creatorCredit: [
             "Co-created with Mantė Žygelytė.",
             "The BioZip Codes connect to various food-related devices, including coffee machines to tailor your drink to your health needs. This can help overcome coffee addiction, or reduce the need for awkward conversations about cholestrol and acid reflux.",
@@ -279,7 +279,7 @@ const techno: Narrative = {
         {
           id: "coffee-machine-sleep-tracker",
           name: "Coffee Machine Sleep Tracker",
-          image: "/images/coffee-machine-sleep-tracker.png",
+          image: "./images/coffee-machine-sleep-tracker.png",
           creatorCredit: [
             "Co-created with Mantė Žygelytė.",
             "In a world where devices keep talking to each other, one's smart watch can tell one's coffee machine how well they slept and it will adjust the caffeine dose accordingly. This can help avoid unnecessary coffee consumption and optimise caffeine intake, saving money and reducing addiction.",
@@ -304,7 +304,7 @@ const techno: Narrative = {
         {
           id: "paradigm-shift-infusions-bar",
           name: "Paradigm Shift Infusions Bar",
-          image: "/images/paradigm-shift-infusions.png",
+          image: "./images/paradigm-shift-infusions.png",
           creatorCredit: [
             "Co-Created with N, a Helsinki-based chef.",
             "Paradigm Shift Bar creates nutritious drinks from the post-consumer nutrients, imparting both flavour and caffeine.",
@@ -322,7 +322,7 @@ const techno: Narrative = {
         {
           id: "hologram-farmer",
           name: "Hologram Farmer",
-          image: "/images/hologram-farmer.png",
+          image: "./images/hologram-farmer.png",
           creatorCredit: [
             "Co-created with Alejandro Arce.",
             "The Hologram Farmer was introduced as a way to bring technology to cafes in an experiential way without the isolation of personal devices. This was a way to connect the producer with the coffee consumer, helping them understand the true value of coffee and the journey from bean-to-cup.",
@@ -340,7 +340,7 @@ const techno: Narrative = {
         {
           id: "robot-barista",
           name: "Robot Barista",
-          image: "/images/robot-barista.png",
+          image: "./images/robot-barista.png",
           creatorCredit: [
             "Co-created with Alejandro Arce and Frans Piuva.",
             "Data enabled coffee machines built on algorithms and automation could improve efficiency and reduce the administrative burden in offices and grocery stores. The robots could also be trained with smartwatch data of regular customers to brew coffees that suit individual health and taste preferences, while reducing waste.",
@@ -365,7 +365,7 @@ const techno: Narrative = {
         {
           id: "internood-community",
           name: "Internood Community",
-          image: "/images/internood-community.png",
+          image: "./images/internood-community.png",
           creatorCredit: [
             "Co-Created with Lari Salomaa.",
             "The global tribe was imagined as a digital platform that promotes radical transparency and producer equality. The members of the tribe are global coffee lovers, enthusiasts, producers and industry professionals who are concerned about the future of agriculture.",
@@ -384,7 +384,7 @@ const techno: Narrative = {
         {
           id: "tech-forests",
           name: "Tech Forests",
-          image: "/images/tech-forests-circuit.png",
+          image: "./images/tech-forests-circuit.png",
           creatorCredit: [
             "Co-Created with an anonymous civil engineer at Helsinki Coffee Week 2026.",
             "The tech forests were inspired by the trend of carbon credit investing, to preserve forests while providing food and having a space for nature-connected-technology development. Bacteria, fungi and livestock could co-exist to create self-sustaining ecosystems. A diverse human community too co-exists with other natural stakeholders.",
@@ -422,7 +422,7 @@ const crafted: Narrative = {
         {
           id: "bean-dispensary-2",
           name: "The Bean Dispensary",
-          image: "/images/crafted-bean-dispensary.png",
+          image: "./images/crafted-bean-dispensary.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "The Finnish Coffee Roasters Association ensures that all coffee brought into the country is produced according to European Union Deforestation Regulation 4.0. The coffee is tested for purity. Package-free dispensers prevent waste. Youth under 18 are given limited ration to prevent addiction.",
@@ -439,7 +439,7 @@ const crafted: Narrative = {
         {
           id: "kahvitauko-services",
           name: "Kahvitauko Services",
-          image: "/images/kahvitauko-services.png",
+          image: "./images/kahvitauko-services.png",
           creatorCredit: [
             "Co-created with Sophie Lauren.",
             "The 2050 coffee break service would be provided by a pop-up café and a professional barista. The service was envisioned to create an intentional cognitive break for employees through a terrace atmosphere and a facilitator who encouraged people from different departments to mingle. The kahvitauko would play a role in employee wellbeing rather than be reduced to a transactional perk.",
@@ -456,7 +456,7 @@ const crafted: Narrative = {
         {
           id: "group-therapy",
           name: "Group Therapy",
-          image: "/images/group-therapy.png",
+          image: "./images/group-therapy.png",
           creatorCredit: [
             "Co-created with an anonymous Food Scientist.",
             "This service was born as an antidote to over-optimisation of human function through substances. Here, participants would learn to balance emotional regulation using holistic nutrition and intentional activities, moving away from a purely substance-driven dosing mindset. The group plays an important role  in peer learning and providing exposure to the spectrum of life experiences.",
@@ -473,7 +473,7 @@ const crafted: Narrative = {
         {
           id: "community-cafe",
           name: "Community Cafe",
-          image: "/images/community-cafe.png",
+          image: "./images/community-cafe.png",
           creatorCredit: [
             "Co-created with Mantė Žygelytė.",
             "When the acquisition and gentrification of iconic local cafés becomes rampant, a community movement uses boycotts and legal measures to strategically bankrupt, and then buy back these cafes. The community owned model tries to keep the prices affordable by offering various payment methods including a sliding scale and time-banking barter.",
@@ -490,7 +490,7 @@ const crafted: Narrative = {
         {
           id: "baristas-choice",
           name: "Barista's Selection",
-          image: "/images/baristas-selection-2052.png",
+          image: "./images/baristas-selection-2052.png",
           creatorCredit: [
             "Co-created with Mirka Nieminen.",
             "Coffee enthusiasts line up for the release of limited edition coffee blends by their favourite barista, the way people used to wait in line for the new iPhone back in the 020's. These coffees are legit, because if you can’t trust your local barista, who can you even trust? Since this is reminiscent of the Finnish tradition of lining up for buckets,the coffee beans are sold in a bucket.",
@@ -515,7 +515,7 @@ const crafted: Narrative = {
         {
           id: "coffee-ritual-workshops",
           name: "Coffee Ritual Workshops",
-          image: "/images/coffee-ritual-workshops.png",
+          image: "./images/coffee-ritual-workshops.png",
           creatorCredit: [
             "Co-created with an anonymous barista.",
             "In a world where preserving and developing the craft is prioritised, workshops seek to educate consumers to raise the bar and understand the spectrum of coffees that are possible.",
@@ -533,7 +533,7 @@ const crafted: Narrative = {
         {
           id: "rite-of-passage",
           name: "Coming of Age",
-          image: "/images/wilderness-ritual.png",
+          image: "./images/wilderness-ritual.png",
           purchaseNote: "Prices Include venue booking, tarot reading, chef’s menu, bean curation and packaging, and ceremony.",
           creatorCredit: [
             "Co-created with Jari Kujala, Mirka Nieminen and Anja Presnukhina",
@@ -552,7 +552,7 @@ const crafted: Narrative = {
         {
           id: "cynical-trials",
           name: "Cynical Trials",
-          image: "/images/cynical-trials.png",
+          image: "./images/cynical-trials.png",
           creatorCredit: [
             "Co-created with Sasha Tråp.",
             "If we need to develop new flavour notes for new coffee species, customers can play an active role in co-creating these flavour notes through sampling and feedback. For this reason, Sasha imagines participating in a cynical trial (a play on clinical trial).",
@@ -578,7 +578,7 @@ const crafted: Narrative = {
         {
           id: "barista-exchange",
           name: "Crop-to-Cup Fellowship",
-          image: "/images/crop-to-cup.png",
+          image: "./images/crop-to-cup.png",
            creatorCredit: [
             "Co-created with Frans Piuva and Anja Presnukhina",
             "The exchange programme was envisioned as both cultural and developmental. Finnish professionals would learn from production environments while farmers would learn about where their crop ends up in a consumption environment in Finland. The exchange could lead to R & D and recognise farmers as 'professionals'.",
